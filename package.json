@@ -1,1 +1,53 @@
-{"author":"Hunter Christian Smith","description":"Zero-dependency JavaScript client unifying Library of Congress Chronicling America newspapers, DPLA, and Europeana search behind one normalized result shape.","engines":{"node":">=18"},"exports":{".":{"default":"./src/index.js","types":"./src/index.d.ts"}},"files":["src","examples","README.md","LICENSE","CHANGELOG.md"],"keywords":["genealogy","chronicling-america","library-of-congress","dpla","europeana","newspapers","archives","family-history","digital-humanities"],"license":"MIT","main":"./src/index.js","name":"genealogy-records","scripts":{"check":"node --check src/index.js && node --check examples/search-all.js && node --check examples/loc-only.js","example":"node examples/search-all.js","test":"node --test"},"sideEffects":false,"type":"module","types":"./src/index.d.ts","version":"0.1.0"}
+{
+  "name": "genealogy-records",
+  "version": "0.1.0",
+  "description": "Zero-dependency JavaScript client unifying Library of Congress Chronicling America newspapers, DPLA, and Europeana search behind one normalized result shape.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "node --check src/index.js && node --check examples/search-all.js && node --check examples/loc-only.js",
+    "example": "node examples/search-all.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "genealogy",
+    "chronicling-america",
+    "library-of-congress",
+    "dpla",
+    "europeana",
+    "newspapers",
+    "archives",
+    "family-history",
+    "digital-humanities"
+  ],
+  "author": "Hunter Christian Smith",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunnerchristian4-rgb/genealogy-records.git"
+  },
+  "homepage": "https://github.com/hunnerchristian4-rgb/genealogy-records#readme",
+  "bugs": {
+    "url": "https://github.com/hunnerchristian4-rgb/genealogy-records/issues"
+  }
+}

@@ -1,13 +1,32 @@
 # genealogy-records
 
-[![npm version](https://img.shields.io/npm/v/genealogy-records.svg)](https://www.npmjs.com/package/genealogy-records)
-[![npm downloads](https://img.shields.io/npm/dm/genealogy-records.svg)](https://www.npmjs.com/package/genealogy-records)
-[![license](https://img.shields.io/npm/l/genealogy-records.svg)](./LICENSE)
-[![node](https://img.shields.io/node/v/genealogy-records.svg)](https://nodejs.org)
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
+[![Tests](https://github.com/hunnerchristian4-rgb/genealogy-records/actions/workflows/ci.yml/badge.svg)](https://github.com/hunnerchristian4-rgb/genealogy-records/actions/workflows/ci.yml)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](./package.json)
+[![TypeScript types included](https://img.shields.io/badge/types-included-blue.svg)](src/index.d.ts)
 
-One search box for three free archives that matter to genealogy and family
-history, behind a single normalized result shape:
+**One `searchAll()` call across Chronicling America, DPLA, and Europeana, normalized to a single result shape for genealogy and family history.**
+
+```js
+import { searchAll } from 'genealogy-records';
+
+const results = await searchAll('John Smith Chester County', { limit: 5, dateFrom: '1860', dateTo: '1920' });
+// → [{ source: 'loc', title: 'The Chester reporter… March 3, 1870, Page 2',
+//     date: '1870-03-03', url: 'https://www.loc.gov/resource/…', snippet: '…' }, …]
+// Missing DPLA/Europeana keys never crash it — see results.skipped / results.errors.
+```
+
+## Install
+
+```sh
+npm install genealogy-records   # once published to npm — not live yet
+git clone https://github.com/hunnerchristian4-rgb/genealogy-records && cd genealogy-records && npm test   # works today
+```
+
+Runnable samples: [`examples/search-all.js`](examples/search-all.js) · [`examples/loc-only.js`](examples/loc-only.js) (no key needed)
+
+The three sources:
 
 | Source | What it covers | API key |
 | --- | --- | --- |
@@ -17,12 +36,6 @@ history, behind a single normalized result shape:
 
 Zero runtime dependencies. Node.js >= 18 (uses the global `fetch`), ESM,
 TypeScript declarations included.
-
-## Install
-
-```sh
-npm install genealogy-records
-```
 
 ## Quick start
 
@@ -196,6 +209,10 @@ npm run check   # syntax-check the source and examples
 
 Issues and pull requests are welcome — see
 [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Topics
+
+`genealogy` `family-history` `chronicling-america` `library-of-congress` `dpla` `europeana` `newspapers` `archives` `digital-humanities` `zero-dependency`
 
 ## License
 
