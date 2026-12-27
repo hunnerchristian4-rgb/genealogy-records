@@ -141,7 +141,7 @@ All search functions accept:
 | --- | --- | --- |
 | `limit` | `10` | Max results **per source** in `searchAll`. Clamped to each API's maximum (100 LOC/Europeana, 500 DPLA). |
 | `page` | `1` | 1-based page, applied to every source. |
-| `dateFrom` / `dateTo` | — | `'YYYY'`, `'YYYY-MM'`, or `'YYYY-MM-DD'`. Mapped to each API's native date filter. |
+| `dateFrom` / `dateTo` | — | `'YYYY'`, `'YYYY-MM'`, or `'YYYY-MM-DD'`. DPLA receives full dates (start/end of the period). LOC and Europeana receive years. Invalid or reversed bounds throw `RangeError` before any requests. |
 | `params` | — | Extra upstream query parameters, passed through verbatim. In `searchAll`, keyed per source: `{ loc: {...}, dpla: {...}, europeana: {...} }`. |
 | `fetch` | global `fetch` | Inject a fetch implementation (tests, proxies, instrumentation). |
 | `signal` | — | `AbortSignal` for caller-side cancellation. |

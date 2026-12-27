@@ -186,6 +186,23 @@ function expandDate(value, edge) {
   return text;
 }
 
+function validateDateRange({ dateFrom, dateTo }) {
+  const from = expandDate(dateFrom, 'start');
+  const to = expandDate(dateTo, 'end');
+  for (const bound of [from, to]) {
+    if (bound === undefined) continue;
+    const date = new Date(bound);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(bound) ||
+      Number.isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== bound
+    ) {
+      throw new RangeError('dateFrom and dateTo must be valid YYYY, YYYY-MM or YYYY-MM-DD dates');
+    }
+  }
+  if (from && to && from > to) throw new RangeError('dateFrom must not be after dateTo');
+}
+
 function yearOf(value) {
   if (value === undefined || value === null || value === '') return null;
   const match = /(\d{4})/.exec(String(value));
@@ -329,6 +346,7 @@ function mergeOpts(config, opts) {
  */
 export async function searchLoc(query, opts = {}) {
   const q = validateQuery(query);
+  validateDateRange(opts);
   const limit = normalizeLimit(opts.limit, 100);
   const page = normalizePage(opts.page);
   // loc.gov date filtering works through the `dates` facet at year
@@ -429,6 +447,7 @@ export function createLocClient(config = {}) {
  */
 export async function searchDpla(query, opts = {}) {
   const q = validateQuery(query);
+  validateDateRange(opts);
   const apiKey = resolveKey(opts.apiKey, 'dpla');
   if (!apiKey) throw new MissingApiKeyError('dpla');
   const limit = normalizeLimit(opts.limit, 500);
@@ -480,6 +499,7 @@ export function createDplaClient(config = {}) {
  */
 export async function searchEuropeana(query, opts = {}) {
   const q = validateQuery(query);
+  validateDateRange(opts);
   const apiKey = resolveKey(opts.apiKey, 'europeana');
   if (!apiKey) throw new MissingApiKeyError('europeana');
   const limit = normalizeLimit(opts.limit, 100);
@@ -567,6 +587,7 @@ export function createEuropeanaClient(config = {}) {
  */
 export async function searchAll(query, opts = {}) {
   const q = validateQuery(query);
+  validateDateRange(opts);
   const requested = opts.sources ?? SOURCES;
   if (!Array.isArray(requested) || requested.length === 0) {
     throw new TypeError("sources must be a non-empty array drawn from ['loc', 'dpla', 'europeana']");
