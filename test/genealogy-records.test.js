@@ -500,3 +500,34 @@ test('searchLoc enforces exact date bounds on the returned page', async () => {
   });
   assert.deepEqual(results.map((r) => r.title), ['In range', 'Undated']);
 });
+
+test('searchAll maps a leap month to each archive’s date parameters', async () => {
+  const { fetch, calls } = mockFetch(ALL_ROUTES);
+  await searchAll('Smith', {
+    fetch,
+    dplaApiKey: 'test-key',
+    europeanaApiKey: 'test-key',
+    dateFrom: '1872',
+    dateTo: '1872-02',
+  });
+  const params = (host) => calls.find(({ url }) => url.hostname === host).url.searchParams;
+  assert.equal(params('www.loc.gov').get('dates'), '1872/1872');
+  assert.equal(params('api.dp.la').get('sourceResource.date.after'), '1872-01-01');
+  assert.equal(params('api.dp.la').get('sourceResource.date.before'), '1872-02-29');
+  assert.deepEqual(params('api.europeana.eu').getAll('qf'), ['YEAR:[1872 TO 1872]']);
+});
+
+test('invalid or reversed date ranges fail before any archive is contacted', async () => {
+  const { fetch, calls } = mockFetch(ALL_ROUTES);
+  for (const search of [searchLoc, searchDpla, searchEuropeana, searchAll]) {
+    for (const range of [
+      { dateFrom: '1872-03-01', dateTo: '1872-02' },
+      { dateFrom: '1871-02-29' },
+      { dateTo: '1870-13' },
+      { dateFrom: 'circa 1870' },
+    ]) {
+      await assert.rejects(search('Smith', { fetch, apiKey: 'test-key', ...range }), RangeError);
+    }
+  }
+  assert.equal(calls.length, 0);
+});
